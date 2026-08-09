@@ -144,7 +144,8 @@ fair process (sandboxcreation \in SandboxProcess("SandboxCreation")) {
                 } or {
                     await UnreliableNetworks;
                     abort(SandboxId(self));
-                    (* Below line isn't feasible in practice, mutex violation occurs here! *)
+                    (* Below line isn't feasible in practice, mutex violation occurs here!
+                     * Can fix this by by making commits done via heartbeat. *)
                     Critical[SandboxId(self)] := FALSE;
                     goto Done;
                 };
@@ -182,7 +183,8 @@ fair process (sandboxcreation \in SandboxProcess("SandboxCreation")) {
                 } or {
                     await UnreliableNetworks;
                     abort(SandboxId(self));
-                    (* Below line isn't feasible in practice, mutex violation occurs here! *)
+                    (* Below line isn't feasible in practice, mutex violation occurs here!
+                     * Can fix this by by making commits done via heartbeat. *)
                     Critical[SandboxId(self)] := FALSE;
                     goto Done;
                 };
